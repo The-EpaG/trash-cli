@@ -17,18 +17,17 @@ var ListCmd = &cobra.Command{
 	Short:   "List files in the trash",
 	Long:    `List all files currently in the trash.`,
 	Run: func(cmd *cobra.Command, args []string) {
-		_, trashInfoDir, err := internal.GetHomeTrashPaths()
+		trashPathsDir, err := internal.HomeTrashPaths()
 		if err != nil {
 			log.Fatalf("Critical error: %v", err)
-		} else if trashInfoDir == "" {
-			log.Fatalf("Critical error: %v", err)
 		}
+
 		showDetails, err := cmd.Flags().GetBool("details")
 		if err != nil {
 			log.Fatalf("cannot get details flag: %v", err)
 		}
 
-		err = listTrash(trashInfoDir, showDetails)
+		err = listTrash(trashPathsDir.Info, showDetails)
 		if err != nil {
 			log.Fatalf("Error listing trash: %v", err)
 		}

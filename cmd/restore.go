@@ -18,12 +18,12 @@ var RestoreCmd = &cobra.Command{
 	Args:  cobra.ExactArgs(1),
 	Run: func(cmd *cobra.Command, args []string) {
 		fileName := args[0]
-		tempTrashFilesDir, tempTrashInfoDir, err := internal.GetTrashPaths(fileName)
+		trashPaths, err := internal.HomeTrashPaths()
 		if err != nil {
 			log.Fatalf("Error: cannot retrieve trash path for '%s': %v", fileName, err)
 		}
 
-		if _, err := os.Stat(filepath.Join(tempTrashFilesDir, fileName)); err != nil {
+		if _, err := os.Stat(filepath.Join(trashPaths.Files, fileName)); err != nil {
 			if os.IsNotExist(err) {
 				log.Printf("Error: '%s' does not exist in trash", fileName)
 			} else {
@@ -32,7 +32,7 @@ var RestoreCmd = &cobra.Command{
 			os.Exit(1)
 		}
 
-		if err := restoreFromTrash(tempTrashFilesDir, tempTrashInfoDir, fileName); err != nil {
+		if err := restoreFromTrash(trashPaths.Files, trashPaths.Info, fileName); err != nil {
 			log.Fatalf("Error restoring '%s': %v", fileName, err)
 		}
 	},

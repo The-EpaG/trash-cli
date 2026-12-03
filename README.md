@@ -11,7 +11,7 @@
 
 ## Requirements
 
-- **Go**: Version 1.24.2 or higher.
+- **Go**: Version 1.27.4 or higher.
 - Unix/Linux-based operating system.
 
 ## Installation

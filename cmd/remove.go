@@ -20,17 +20,13 @@ var RemoveCmd = &cobra.Command{
 	Args:    cobra.MinimumNArgs(1),
 	Run: func(cmd *cobra.Command, args []string) {
 		operationSuccessful := true
-		for _, file := range args {
-			var tempTrashFilesDir, tempTrashInfoDir string
-			tempTrashFilesDir, tempTrashInfoDir, err := internal.GetTrashPaths(file)
+		trashPaths, err := internal.HomeTrashPaths()
+		if err != nil {
+			log.Fatalf("Error: cannot retrieve trash path : %v", err)
+		}
 
-			// Skip this file if paths aren't found
-			if err != nil {
-				log.Printf("Error: cannot retrieve trash path for '%s': %v", file, err)
-				operationSuccessful = false
-				continue
-			}
-			if err = moveToTrash(file, tempTrashFilesDir, tempTrashInfoDir); err != nil {
+		for _, file := range args {
+			if err = moveToTrash(file, trashPaths.Files, trashPaths.Info); err != nil {
 				log.Printf("Error moving '%s' to trash: %v", file, err)
 				operationSuccessful = false
 			}
