@@ -128,14 +128,14 @@ func createTrashInfo(originalPath, infoDir, fileName string) error {
 		return fmt.Errorf("cannot create info directory '%s': %w", infoDir, err)
 	}
 
-	defer os.Remove(infoFileTempPath) // Ensure temporary file is cleaned up
+	defer func() { _ = os.Remove(infoFileTempPath) }() // Ensure temporary file is cleaned up
 
 	infoFile, err := os.OpenFile(infoFileTempPath, os.O_WRONLY|os.O_CREATE|os.O_EXCL, internal.InfoFilePermissions)
 	if err != nil {
 		return fmt.Errorf("cannot create temp info file '%s': %w", infoFileTempPath, err)
 	}
 	// Use defer for closing the file to ensure it happens even on errors during write/rename
-	defer infoFile.Close()
+	defer func() { _ = infoFile.Close() }()
 
 	deletionDate := time.Now().Format(time.RFC3339)
 

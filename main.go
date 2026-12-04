@@ -9,12 +9,14 @@ import (
 
 	"github.com/The-EpaG/trash-cli/cmd"
 	"github.com/The-EpaG/trash-cli/internal"
+	"github.com/The-EpaG/trash-cli/internal/version"
 )
 
 var rootCmd = &cobra.Command{
-	Use:   "trash",
-	Short: "A command-line utility for managing the trash",
-	Long:  `trash is a command-line utility that allows you to manage files and directories in the trash, based on the XDG Trash specification.`,
+	Use:     "trash",
+	Short:   "A command-line utility for managing the trash",
+	Long:    `trash is a command-line utility that allows you to manage files and directories in the trash, based on the XDG Trash specification.`,
+	Version: version.Get(),
 }
 
 // init executes at application start

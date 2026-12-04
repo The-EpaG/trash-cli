@@ -25,7 +25,11 @@
     ```shell
     make build
     ```
-3. (Optional) Install the binary:
+3. Verify the build:
+    ```shell
+    ./trash --version
+    ```
+4. (Optional) Install the binary:
     ```shell
     sudo mv trash /usr/bin/
     ```
@@ -72,6 +76,31 @@ Main Commands
     ```shell
     trash purge
     ```
+
+## Versioning
+The git tag is the single source of truth for the version:
+
+- `internal/version/version.go` only contains the `dev` fallback.
+- `make build` and `make release` inject the real version with `-ldflags`.
+- `make version` prints the version that will be injected.
+- `trash --version` prints the version of the running binary.
+
+## CI and Releases
+The workflow in `.forgejo/workflows/ci.yml` runs on pushes, pull requests and manually. On `v*` tags it also publishes a release. It executes, in order:
+
+1. Lint: `make lint`
+2. Tests: `make test`
+3. Build: `make build`
+4. On tags only: `make release` and publication of the artifacts in Forgejo Releases.
+
+To publish a new release, push a version tag:
+
+```shell
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+`make release` creates Linux `amd64`/`arm64` tarballs plus `SHA256SUMS` in `dist/`. The workflow expects a Forgejo runner with the `docker` label.
 
 ## Project Structure
 - `main.go`: Main entry point of the application.

@@ -26,7 +26,7 @@ func TestIsFolderEmpty(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		defer file.Close()
+		defer func() { _ = file.Close() }()
 
 		_, got, err := IsFolderEmpty(dir)
 		if err != nil {
@@ -68,7 +68,7 @@ func createAFile(path string) error {
 	if err != nil {
 		return err
 	}
-	defer file.Close()
+	defer func() { _ = file.Close() }()
 
 	return nil
 }
@@ -91,7 +91,9 @@ func TestGetTrashContents(t *testing.T) {
 	t.Run("Files not empty", func(t *testing.T) {
 		trashPaths := initGetTrashContents(t)
 
-		createAFile(trashPaths.Files)
+		if err := createAFile(trashPaths.Files); err != nil {
+			t.Fatal(err)
+		}
 
 		files, infos, err := GetTrashContents(trashPaths)
 		if err != nil {
@@ -107,7 +109,9 @@ func TestGetTrashContents(t *testing.T) {
 	t.Run("Info not empty", func(t *testing.T) {
 		trashPaths := initGetTrashContents(t)
 
-		createAFile(trashPaths.Info)
+		if err := createAFile(trashPaths.Info); err != nil {
+			t.Fatal(err)
+		}
 
 		files, infos, err := GetTrashContents(trashPaths)
 		if err != nil {
@@ -123,8 +127,12 @@ func TestGetTrashContents(t *testing.T) {
 	t.Run("Both full", func(t *testing.T) {
 		trashPaths := initGetTrashContents(t)
 
-		createAFile(trashPaths.Files)
-		createAFile(trashPaths.Info)
+		if err := createAFile(trashPaths.Files); err != nil {
+			t.Fatal(err)
+		}
+		if err := createAFile(trashPaths.Info); err != nil {
+			t.Fatal(err)
+		}
 
 		files, infos, err := GetTrashContents(trashPaths)
 		if err != nil {
