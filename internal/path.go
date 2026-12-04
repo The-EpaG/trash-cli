@@ -6,6 +6,12 @@ import (
 	"path/filepath"
 )
 
+const (
+	TrashPathsRoot  = "Trash"
+	TrashPathsFiles = "files"
+	TrashPathsInfo  = "info"
+)
+
 type TrashPaths struct {
 	Root  string
 	Files string
@@ -13,9 +19,9 @@ type TrashPaths struct {
 }
 
 func NewTrashPaths(dataHome string) *TrashPaths {
-	root := filepath.Join(dataHome, "Trash")
-	files := filepath.Join(root, "files")
-	info := filepath.Join(root, "info")
+	root := filepath.Join(dataHome, TrashPathsRoot)
+	files := filepath.Join(root, TrashPathsFiles)
+	info := filepath.Join(root, TrashPathsInfo)
 
 	return &TrashPaths{root, files, info}
 }

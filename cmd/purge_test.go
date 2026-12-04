@@ -91,7 +91,7 @@ func createAFile(path string) error {
 	return nil
 }
 
-func requireEmptyDir(t *testing.T, trashPaths *internal.TrashPaths){
+func requireEmptyDir(t *testing.T, trashPaths *internal.TrashPaths) {
 	if _, err := os.Stat(trashPaths.Files); os.IsNotExist(err) {
 		t.Fatalf("%s does not exist ", trashPaths.Files)
 	}

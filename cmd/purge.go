@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"path/filepath"
 
 	"github.com/The-EpaG/trash-cli/internal"
 	"github.com/spf13/cobra"
@@ -62,8 +61,8 @@ func clearAFolder(folderPath string) (bool, error) {
 
 	var errs []error
 	for _, d := range dir {
-		if err = os.RemoveAll(filepath.Join(folderPath, d.Name())); err != nil {
-			errs = append(errs, fmt.Errorf("item %q: %w", d.Name(), err))
+		if err = os.RemoveAll(d); err != nil {
+			errs = append(errs, fmt.Errorf("item %q: %w", d, err))
 		}
 	}
 

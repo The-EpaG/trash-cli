@@ -5,6 +5,8 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"strconv"
+	"strings"
 	"time"
 
 	"github.com/The-EpaG/trash-cli/internal"
@@ -35,6 +37,43 @@ var RemoveCmd = &cobra.Command{
 			os.Exit(1)
 		}
 	},
+}
+
+func nextTrashName(path string, trashFilesContents []string, trashInfosContents []string) string {
+	files := map[string]bool{}
+
+	trashFilesContents = internal.Map(trashFilesContents, func(f string) string {
+		return filepath.Base(f)
+	})
+	trashInfosContents = internal.Map(trashInfosContents, func(f string) string {
+		base := filepath.Base(f)
+		if strings.HasSuffix(base, internal.TrashInfoExt) { //only info can have .trashinfo as suffix
+			return strings.TrimSuffix(base, internal.TrashInfoExt)
+		}
+		return base
+	})
+
+	for _, f := range trashFilesContents {
+		files[f] = true
+	}
+	for _, f := range trashInfosContents {
+		files[f] = true
+	}
+
+	candidateFileName := filepath.Base(path)
+
+	try := 1
+	baseCandidateFileName := candidateFileName
+	for {
+		if _, ok := files[candidateFileName]; !ok {
+			break
+		}
+
+		try++
+		candidateFileName = baseCandidateFileName + "." + strconv.Itoa(try)
+	}
+
+	return candidateFileName
 }
 
 // moveToTrash moves a file or directory to the trash directory and creates the corresponding .trashinfo file.
