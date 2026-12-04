@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/The-EpaG/trash-cli/internal"
+	"forgejo.epag-home-internal.duckdns.org/epag/Trash-Cli/internal"
 	"github.com/spf13/cobra"
 )
 

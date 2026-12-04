@@ -7,7 +7,7 @@ import "runtime/debug"
 // The source tree only contains the "dev" placeholder: the real version comes
 // from the git tag and is injected at build time with:
 //
-//	go build -ldflags "-X github.com/The-EpaG/trash-cli/internal/version.Version=v1.2.3"
+//	go build -ldflags "-X forgejo.epag-home-internal.duckdns.org/epag/Trash-Cli/internal/version.Version=v1.2.3"
 //
 // When the binary is installed with `go install module@version`, the module
 // version reported by the Go toolchain is used as a fallback.

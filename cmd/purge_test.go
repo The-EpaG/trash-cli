@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/The-EpaG/trash-cli/internal"
+	"forgejo.epag-home-internal.duckdns.org/epag/Trash-Cli/internal"
 )
 
 func TestPurgeCommand(t *testing.T) {

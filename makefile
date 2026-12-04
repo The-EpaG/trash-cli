@@ -20,7 +20,9 @@ HOOK_PREPARE_COMMIT_MSG				= .git/hooks/prepare-commit-msg
 TOOL_WATCH 										= $(BIN)/CompileDaemon
 TOOL_LINT											= $(BIN)/golangci-lint
 TOOL_LINT_VERSION							= v2.15.0
-VERSION_PKG										= github.com/The-EpaG/trash-cli/internal/version
+# Override this to install golangci-lint from an internal/Forgejo mirror.
+GOLANGCI_LINT_INSTALLER			?= https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh
+VERSION_PKG										= forgejo.epag-home-internal.duckdns.org/epag/Trash-Cli/internal/version
 
 # The git tag is the single source of truth for the version. When no tag is
 # reachable, `git describe` falls back to the commit hash (or "dev").
@@ -89,7 +91,7 @@ $(TOOL_WATCH):
 
 $(TOOL_LINT):
 	@mkdir -p $(BIN)
-	curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh | sh -s -- -b $(PWD)/$(BIN) $(TOOL_LINT_VERSION)
+	curl -sSfL $(GOLANGCI_LINT_INSTALLER) | sh -s -- -b $(PWD)/$(BIN) $(TOOL_LINT_VERSION)
 
 hooks: $(HOOK_PRE_COMMIT) $(HOOK_PREPARE_COMMIT_MSG)
 

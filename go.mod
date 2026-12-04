@@ -1,4 +1,4 @@
-module github.com/The-EpaG/trash-cli
+module forgejo.epag-home-internal.duckdns.org/epag/Trash-Cli
 
 go 1.27.4
 

@@ -18,8 +18,8 @@
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/The-EpaG/trash-cli.git
-   cd trash
+   git clone https://forgejo.epag-home-internal.duckdns.org/epag/Trash-Cli.git
+   cd Trash-Cli
    ```
 2. Build the project:
     ```shell
@@ -126,4 +126,4 @@ See the `LICENSE` file for licensing details.
 - **The-EpaG** - CLI Implementation.
 
 ## Contact
-- For questions or bug reports, open an issue on [GitHub](https://github.com/The-EpaG/trash/issues).
+- For questions or bug reports, open an issue on [Forgejo](https://forgejo.epag-home-internal.duckdns.org/epag/Trash-Cli/issues).

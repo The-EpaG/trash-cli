@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/The-EpaG/trash-cli/internal"
+	"forgejo.epag-home-internal.duckdns.org/epag/Trash-Cli/internal"
 	"github.com/google/uuid"
 	"github.com/spf13/cobra"
 )

@@ -7,9 +7,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/The-EpaG/trash-cli/cmd"
-	"github.com/The-EpaG/trash-cli/internal"
-	"github.com/The-EpaG/trash-cli/internal/version"
+	"forgejo.epag-home-internal.duckdns.org/epag/Trash-Cli/cmd"
+	"forgejo.epag-home-internal.duckdns.org/epag/Trash-Cli/internal"
+	"forgejo.epag-home-internal.duckdns.org/epag/Trash-Cli/internal/version"
 )
 
 var rootCmd = &cobra.Command{

@@ -30,17 +30,17 @@ jobs:
         run: make build
 
       - name: Build release artifacts
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(forgejo.ref, 'refs/tags/v')
         env:
-          VERSION: ${{ github.ref_name }}
+          VERSION: ${{ forgejo.ref_name }}
         run: make release
 
       - name: Publish release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(forgejo.ref, 'refs/tags/v')
         uses: https://code.forgejo.org/actions/forgejo-release@v2.7.3
         with:
           direction: upload
           release-dir: dist
-          tag: ${{ github.ref_name }}
-          title: ${{ github.ref_name }}
-          token: ${{ secrets.GITHUB_TOKEN }}
+          tag: ${{ forgejo.ref_name }}
+          title: ${{ forgejo.ref_name }}
+          token: ${{ secrets.FORGEJO_TOKEN }}
